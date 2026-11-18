@@ -4,3 +4,4 @@
 --ignore=README\.md
 --ignore=install\.sh
 --ignore=lazygit
+--ignore=\.config/.+/\.claude

@@ -6,6 +6,10 @@ DOTFILES="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 # stow only reads .stowrc from the current directory, so run from the repo root.
 cd "$DOTFILES"
 
+# Herdr app writes generated files (sockets, data, shipped mods/layouts/themes)
+# into these dirs; real dirs stop stow from folding them into a repo symlink.
+mkdir -p "$HOME/.config/herdr-app"/{layouts,mods,themes}
+
 # The repo itself is the package, so the package name is "." and the stow dir is
 # the repo. Passing --dir="$HOME" instead makes stow skip everything, because it
 # refuses to treat the target as its own stow directory.
