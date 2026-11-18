@@ -3,3 +3,7 @@ tmux/plugins/
 raycast
 fzf
 .config/nvim/nvim.log
+.claude/skills/synced/
+.claude/skills/bp-pv
+.claude/skills/rex/
+.claude/skills/yab-browser/
