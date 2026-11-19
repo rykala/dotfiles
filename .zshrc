@@ -81,16 +81,21 @@ source /opt/homebrew/share/zsh-autosuggestions/zsh-autosuggestions.zsh
 source /opt/homebrew/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
 
 # pnpm
+# Volta owns the pnpm binary, so PNPM_HOME is deliberately not on PATH (it is
+# only the store/global root). Upgrade with `volta install pnpm@<v>` — never
+# `pnpm self-update` / `pnpm setup`, which write shims Volta's shim shadows.
 export PNPM_HOME="/Users/rykala/Library/pnpm"
-case ":$PATH:" in
-  *":$PNPM_HOME:"*) ;;
-  *) export PATH="$PNPM_HOME:$PATH" ;;
-esac
 # pnpm end
 
-# Added by Antigravity
-export PATH="/Users/rykala/.antigravity/antigravity/bin:$PATH"
-export PATH="$HOME/.local/bin:$PATH"
+export ANDROID_HOME=/opt/homebrew/share/android-commandlinetools
+export PATH=$PATH:$ANDROID_HOME/platform-tools
+export PATH="$HOME/.cargo/bin:$PATH"
 
 # Zoxide (must be last)
 eval "$(zoxide init --cmd cd zsh)"
+
+# Cloudflare tunnels: brain -> brain.boomeranq.com, boomeranq -> local.boomeranq.com
+alias tunnel-brain='cloudflared tunnel --config ~/.cloudflared/brain.yml run brain-dev'
+alias tunnel-boomeranq='cloudflared tunnel --config ~/.cloudflared/config.yml run stamp-dev-assets'
+eval "$(~/.local/bin/mise activate zsh)"
+eval "$(~/.local/bin/mise completion zsh)"
