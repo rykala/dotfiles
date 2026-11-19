@@ -5,7 +5,6 @@
       "Bash(git log*)",
       "Bash(git -C * log*)",
       "Bash(git worktree list*)",
-      "Bash(git -C * worktree list*)",
       "Bash(git branch*)",
       "Bash(git -C * branch*)",
       "Bash(git config*)",
@@ -26,12 +25,21 @@
     ],
     "defaultMode": "auto"
   },
-  "model": "claude-fable-5[1m]",
+  "model": "opus[1m]",
   "disableClaudeAiConnectors": true,
   "hooks": {
     "SessionStart": [
       {
-        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/bin/sh -c 'rex __internal session-start --agent claude --feature-session-naming=false 2>/dev/null || true'",
+            "timeout": 5
+          }
+        ]
+      },
+      {
+        "matcher": "^(startup|resume|clear|compact|fork)$",
         "hooks": [
           {
             "type": "command",
@@ -59,13 +67,16 @@
     "commit-commands@claude-plugins-official": true,
     "expo@claude-plugins-official": false,
     "frontend-design@claude-plugins-official": false,
-    "mattpocock-skills@mattpocock": true,
     "ralph-loop@claude-plugins-official": false,
     "supabase@claude-plugins-official": false,
     "superpowers@claude-plugins-official": false,
     "terraform@claude-plugins-official": false,
     "typescript-lsp@claude-plugins-official": true,
-    "warp@claude-code-warp": true
+    "warp@claude-code-warp": true,
+    "mattpocock-skills@claude-plugins-official": true,
+    "aws-startup-advisor@claude-plugins-official": true,
+    "terraform-lsp@anthropic-plugin-directory": true,
+    "terraform@hashicorp": true
   },
   "extraKnownMarketplaces": {
     "claude-code-warp": {
@@ -85,6 +96,12 @@
         "source": "github",
         "repo": "nextlevelbuilder/ui-ux-pro-max-skill"
       }
+    },
+    "hashicorp": {
+      "source": {
+        "source": "github",
+        "repo": "hashicorp/agent-skills"
+      }
     }
   },
   "sandbox": {
@@ -95,8 +112,25 @@
   },
   "alwaysThinkingEnabled": true,
   "effortLevel": "medium",
+  "modelSettings": {
+    "claude-opus-5": {
+      "effortLevel": "xhigh"
+    },
+    "claude-fable-5": {
+      "effortLevel": "medium"
+    },
+    "claude-fable-5-1": {
+      "effortLevel": "medium"
+    },
+    "claude-opus-5-5": {
+      "effortLevel": "high"
+    },
+    "claude-fable-5-2": {
+      "effortLevel": "medium"
+    }
+  },
   "askUserQuestionTimeout": "never",
-  "tui": "default",
+  "tui": "fullscreen",
   "voice": {
     "enabled": true,
     "mode": "hold"
@@ -105,12 +139,18 @@
   "autoDreamEnabled": true,
   "skipWorkflowUsageWarning": true,
   "editorMode": "vim",
+  "verbose": false,
   "remoteControlAtStartup": false,
+  "crossSessionInbound": "accept",
   "inputNeededNotifEnabled": true,
   "agentPushNotifEnabled": true,
   "skipAutoPermissionPrompt": true,
-  "voiceEnabled": true,
   "autoMode": {
+    "soft_deny": [
+      "$defaults",
+      "Bash(git push --force*)",
+      "Bash(terraform apply:*)"
+    ],
     "environment": [
       "### Org-wide",
       "**Organization**: apocohq (GitHub org; repo apocohq/brainio-v2) — inferred from git remote only",
@@ -136,11 +176,7 @@
       "**Trusted repo**: apocohq/brainio-v2 (private) — the working directory's checkout at /Users/rykala/code/worktrees/brainio/chore-remove-check-deps-ci and its origin remote (github.com:apocohq/brainio-v2.git)",
       "**Org-specific CLIs**: None configured",
       "routine under this repo's checkout prefix (/Users/rykala/code/worktrees/brainio/) qualifies as local project work"
-    ],
-    "soft_deny": [
-      "$defaults",
-      "Bash(git push --force*)",
-      "Bash(terraform apply:*)"
     ]
-  }
+  },
+  "voiceEnabled": true
 }
