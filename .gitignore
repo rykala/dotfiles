@@ -2,7 +2,7 @@
 tmux/plugins/
 raycast
 fzf
-.config/nvim/nvim.log
+nvim.log
 .config/herdr-app/mods/*/jsconfig.json
 .config/herdr-app/mods/*/*.d.ts
 .claude/skills/synced/
