@@ -49,3 +49,5 @@ create_terraform_plugin_cache() {
 }
 
 create_terraform_plugin_cache
+
+"$DOTFILES/desk-watcher/desk-watcher.sh" install
