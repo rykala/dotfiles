@@ -5,8 +5,7 @@ description: >
   minutes: a verdict strip, the change split into a handful of functional cohorts, ordered
   reviewable layers inside each, and diagrams instead of prose. Use when a PR is too big to
   read, when the user wants to "review PR X", a "change stack", a "scannable PR summary", "what
-  changed and where do I look", or complains an existing summary is a wall of text. For
-  explaining your own PR's decisions and dead ends as a narrative, use `pr-artifact` instead.
+  changed and where do I look", or complains an existing summary is a wall of text.
 argument-hint: "[PR number, branch, or URL]"
 ---
 
