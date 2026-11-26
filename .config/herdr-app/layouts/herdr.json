@@ -79,7 +79,19 @@
           "id": "tabs",
           "type": "block",
           "content": {
-            "mod": "auto-tabs"
+            "mod": "better-tabs",
+            "props": {
+              "buttons": [
+                { "id": "files", "label": "Files", "icon": "file", "when": { "node": "files" },
+                  "action": { "type": "panel", "container": "panel", "stack": "panel-body", "target": "files" } },
+                { "id": "changes", "label": "Changes", "icon": "changes", "when": { "node": "changes" },
+                  "action": { "type": "panel", "container": "panel", "stack": "panel-body", "target": "changes" } },
+                { "id": "prs", "label": "PRs", "icon": "mods/branch-pr/icons/pull-request.svg", "when": { "node": "pull-requests" },
+                  "action": { "type": "panel", "container": "panel", "stack": "panel-body", "target": "pull-requests" } },
+                { "id": "issues", "label": "Issues", "icon": "mods/branch-issue/icons/issue.svg", "when": { "node": "issues" },
+                  "action": { "type": "panel", "container": "panel", "stack": "panel-body", "target": "issues" } }
+              ]
+            }
           },
           "size": {
             "px": 42
@@ -131,14 +143,28 @@
                       "id": "files",
                       "type": "block",
                       "content": {
-                        "mod": "files"
+                        "mod": "better-files"
                       }
                     },
                     {
                       "id": "changes",
                       "type": "block",
                       "content": {
-                        "mod": "changes"
+                        "mod": "better-changes"
+                      }
+                    },
+                    {
+                      "id": "pull-requests",
+                      "type": "block",
+                      "content": {
+                        "mod": "branch-pr"
+                      }
+                    },
+                    {
+                      "id": "issues",
+                      "type": "block",
+                      "content": {
+                        "mod": "branch-issue"
                       }
                     }
                   ],
