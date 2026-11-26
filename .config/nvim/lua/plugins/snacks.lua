@@ -86,7 +86,6 @@ return {
     },
     picker = {
       sources = {
-        explorer = { ignored = true },
         lsp_workspace_symbols = {
           filter = {
             default = {
