@@ -5,5 +5,5 @@
 --ignore=install\.sh
 --ignore=uninstall\.sh
 --ignore=lazygit
---ignore=desk-watcher
 --ignore=\.config/.+/\.claude
+--ignore=config[.]toml[.]lock

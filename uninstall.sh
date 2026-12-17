@@ -5,8 +5,6 @@ DOTFILES="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
 cd "$DOTFILES"
 
-"$DOTFILES/desk-watcher/desk-watcher.sh" uninstall
-
 unlink_lazygit() {
   if ! command -v lazygit >/dev/null 2>&1; then
     echo "lazygit: not installed, skipping"

@@ -10,12 +10,11 @@ Personal configuration, symlinked into `$HOME` with [GNU Stow](https://www.gnu.o
 
 Idempotent — run it again after pulling, adding a new config, or on a fresh machine.
 
-It does four things:
+It does three things:
 
 1. Runs `stow` to symlink everything into `$HOME`.
 2. Links the lazygit config by hand, because stow cannot reach it (see below).
 3. Creates the Terraform plugin cache directory (see below).
-4. Builds and starts the desk watcher LaunchAgent (see below).
 
 ## Uninstall
 
@@ -23,7 +22,7 @@ It does four things:
 ./uninstall.sh
 ```
 
-Reverses `install.sh`: removes the desk watcher, unlinks the lazygit config (restoring
+Reverses `install.sh`: unlinks the lazygit config (restoring
 `config.yml.bak` if install made one) and removes every stow symlink from `$HOME`. It keeps
 the Terraform plugin cache, since stacks may already link providers out of it.
 
@@ -59,7 +58,7 @@ directory. `install.sh` handles that for you.
 | `.agents` | local scratch, not a real dotfile |
 | `README\.md`, `install\.sh`, `uninstall\.sh` | repo files; they would land in `~` otherwise |
 | `lazygit` | linked manually instead — see below |
-| `desk-watcher` | compiled and installed by `install.sh` — see below |
+| `config[.]toml[.]lock` | lock file OpenLogi writes into the repo, not a dotfile |
 
 Patterns are Perl regexes anchored to the **basename**, so `.` must be escaped to match
 a literal dot.
@@ -141,32 +140,6 @@ find . -type d -name .terraform -prune -exec rm -rf {} +
 
 Terraform 1.7+ records provider checksums for cached plugins itself, so the cache no
 longer risks writing incomplete `.terraform.lock.hcl` entries.
-
-## The desk watcher
-
-`desk-watcher/main.swift` is a small LaunchAgent (`com.rykala.desk-watcher`) for docking
-into the external monitor and keyboard. It does two things:
-
-- **Restarts the Dock when a display is added or removed.** After the dock station is
-  plugged in or out, macOS leaves the Dock with a stale Spaces layout and Ctrl+1…5 stop
-  switching desktops until `killall Dock`. The watcher waits 3 s for the displays to settle,
-  then does that itself.
-- **Swaps the tilde key with the key between Left Shift and Y, on the external keyboard
-  only.** The Logitech keyboard (`VendorID 0x46d`, `ProductID 0xc548`) has those two keys
-  the other way round from the Mac layout. Whenever it appears, the watcher runs `hidutil property --matching … --set` for
-  that device, so the built-in keyboard is never remapped and there is nothing to toggle.
-  A different keyboard needs its IDs from `hidutil list -m keyboard`.
-
-`install.sh` runs `desk-watcher/desk-watcher.sh install`, which compiles it to
-`~/.local/bin/desk-watcher`, writes the plist into `~/Library/LaunchAgents` and (re)starts
-it, so rerun `./install.sh` after editing the source. Errors go to
-`~/Library/Logs/desk-watcher.log`.
-
-To remove it — agent, plist, binary, log and the key remapping:
-
-```sh
-desk-watcher/desk-watcher.sh uninstall
-```
 
 ## Adding a new config
 
