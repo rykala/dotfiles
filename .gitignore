@@ -6,6 +6,8 @@ nvim.log
 .config/herdr-app/mods/*/jsconfig.json
 .config/herdr-app/mods/*/*.d.ts
 .claude/skills/synced/
-.claude/skills/bp-pv
 .claude/skills/rex/
-.claude/skills/yab-browser/
+.config/openlogi/*
+!.config/openlogi/config.toml
+__pycache__/
+.claude/skills/.trash/
