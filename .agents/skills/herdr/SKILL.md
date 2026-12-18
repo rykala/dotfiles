@@ -1,19 +1,21 @@
 ---
 name: herdr
-description: "Control Herdr, a terminal multiplexer for coding agents. Use only when the user explicitly mentions Herdr or asks to use Herdr to inspect or control panes, tabs, workspaces, commands, or another agent. Do not use merely because a task could benefit from a background terminal, delegation, or parallel work. Requires HERDR_ENV=1."
+description: "Control Herdr, a terminal multiplexer for coding agents. Use only when the user explicitly mentions Herdr or asks to use Herdr to inspect or control panes, tabs, workspaces, commands, or another agent. Do not use merely because a task could benefit from a background terminal, delegation, or parallel work. Requires the Herdr TUI (HERDR_ENV=1) or the Herdr desktop app (HC_TERMINAL_ID set)."
 ---
 
 # Herdr
 
 Herdr organizes terminals into workspaces, tabs, and panes, recognizes coding agents running inside panes, and exposes the current session through the `herdr` CLI.
 
-Before issuing any control command, verify that this agent is running inside a Herdr-managed pane:
+Before issuing any control command, detect the mode:
 
 ```bash
-test "${HERDR_ENV:-}" = 1
+echo "HERDR_ENV=${HERDR_ENV:-} HC_TERMINAL_ID=${HC_TERMINAL_ID:-}"
 ```
 
-If the check fails, say that you are not running inside Herdr and stop. Do not inspect or control the focused Herdr session from outside Herdr.
+- `HERDR_ENV=1` → **TUI** mode: follow the rest of this skill.
+- otherwise `HC_TERMINAL_ID` non-empty → **App** mode: follow [Desktop app mode](#desktop-app-mode) only; the `herdr` CLI does not control the app.
+- neither → say that you are not running inside Herdr and stop. Do not inspect or control the focused Herdr session from outside Herdr.
 
 When the check passes, the `herdr` binary in `PATH` talks to the current session. Use it to inspect neighboring work, create terminal layout, start agents and commands, read output, and wait for state changes.
 
@@ -183,6 +185,33 @@ Use `--format ansi` when colors and terminal styling are evidence. Otherwise use
 `--lines` asks Herdr for more rows from the pane's available screen and host scrollback. If increasing it does not reveal more of a completed response, the pane is probably running the agent on the terminal's alternate screen. Rows that leave the alternate screen do not enter Herdr's host scrollback, so a larger line count cannot recover them.
 
 After that failed read, ask the agent to write its complete response as Markdown in a temporary directory and reply only with the file path, then read the file directly. Use this only as a fallback; do not request file output in the initial prompt.
+
+## Desktop app mode
+
+The app shows spaces and tabs; each tab's terminal runs in herdr-core (`hc`). `herdr-app --skill` and `hc --skill` document the full CLIs.
+
+`herdr-app` talks to the window over `~/.config/herdr-app/herdr-app.sock`, which the Bash sandbox blocks; run its calls with the sandbox disabled. Find a tab's terminal ID (like `t6r`) with:
+
+```bash
+herdr-app ls
+```
+
+Read a terminal before typing into it:
+
+```bash
+hc read <terminal>
+```
+
+Prompt the agent in another tab with `HC_TERMINAL_ID` unset:
+
+```bash
+env -u HC_TERMINAL_ID hc send <terminal> '<text>'
+```
+
+A plain `hc send` from inside an hc terminal wraps the text as `<hc from="…">…</hc>`. Claude Code then no longer sees a leading `/`, so slash commands arrive as plain text and do not run.
+
+- If the read shows vim normal mode (for example after an Esc interrupt), send `hc keys <terminal> i` first; otherwise the pasted text runs as vim commands.
+- Do not use `--if idle`: it refuses a tab whose status is `done`, even when it is waiting for input.
 
 ## Safety and coordination rules
 

@@ -92,8 +92,18 @@
     "ctrl-space shift-g": "mod.open:popup-lazygit",
     "ctrl-space i": "mod.open:popup-issues",
     "ctrl-space t": "mod.open:popup-shell",
-    "ctrl-space a": { "command": "layout.switch", "args": { "name": "board" } },
-    "ctrl-space m": { "command": "layout.switch", "args": { "name": "herdr" } }
+    "ctrl-space a": {
+      "command": "layout.switch",
+      "args": {
+        "name": "board"
+      }
+    },
+    "ctrl-space m": {
+      "command": "layout.switch",
+      "args": {
+        "name": "herdr"
+      }
+    }
   },
   "terminal": {
     "cmd-f": "terminal.search",
