@@ -1,9 +1,11 @@
 --ignore=.stowrc
 --ignore=\.DS_Store
---ignore=.agents
+--ignore=[.]agents
 --ignore=README\.md
 --ignore=install\.sh
 --ignore=uninstall\.sh
 --ignore=lazygit
 --ignore=\.config/.+/\.claude
+--ignore=nvim\.log
+--ignore=skills-lock\.json
 --ignore=config[.]toml[.]lock

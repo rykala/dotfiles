@@ -55,13 +55,24 @@ directory. `install.sh` handles that for you.
 | --- | --- |
 | `.stowrc` | stow's own config |
 | `\.DS_Store` | macOS noise |
-| `.agents` | local scratch, not a real dotfile |
+| `[.]agents` | source of skills and agents, reached through symlinks — see below |
 | `README\.md`, `install\.sh`, `uninstall\.sh` | repo files; they would land in `~` otherwise |
 | `lazygit` | linked manually instead — see below |
-| `config[.]toml[.]lock` | lock file OpenLogi writes into the repo, not a dotfile |
+| `nvim\.log`, `skills-lock\.json`, `config[.]toml[.]lock` | local artifacts written into the repo, not dotfiles |
 
-Patterns are Perl regexes anchored to the **basename**, so `.` must be escaped to match
-a literal dot.
+Patterns are Perl regexes matched against the **end of the path**, so `.agents` would also
+ignore `.claude/agents` (`.` matches `/`). stow reads `.stowrc` like a shell, which strips a
+`\` escape, so use `[.]` for a literal dot.
+
+### Skills and agents
+
+Skills and subagents live in `.agents/skills/<name>` and `.agents/agents/<name>.md`, outside
+stow's reach. Each one gets a relative symlink in `.claude/`, which stow does link:
+
+```sh
+ln -s ../../.agents/skills/foo .claude/skills/foo
+ln -s ../../.agents/agents/foo.md .claude/agents/foo.md
+```
 
 ## The lazygit exception
 
